@@ -1,0 +1,15 @@
+# Python önbellek ve sanal ortam dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Geçici test ve çalışma çıktıları
+results/_tmp_*.csv
+results/demo_output.txt
+results/test_output.txt
+rapor/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,86 @@
+[
+  {
+    "test_no": "T-01",
+    "input_scenario": "Normal girdi: N=1.000 kayıtta indeks 512'deki mevcut zaman damgası (m=varsayılan=31)",
+    "expected": "Bulundu (indeks=512), Jump ve Binary aynı kaydı döndürür, geri okuma <= 1",
+    "actual": "Jump(idx=512, adım=34, geri=1), Binary(idx=512, adım=10)",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-02",
+    "input_scenario": "Normal girdi: Farklı blok boyutları (m=1, 7, 31, 128, 1500) ile indeks 743 sorgusu",
+    "expected": "Tüm m değerlerinde indeks=743 bulunur ve sonuçlar Binary Search ile birebir eşleşir",
+    "actual": "5 farklı m değerinde bulunan indeksler=[743, 743, 743, 743, 743], Binary idx=743",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-03",
+    "input_scenario": "Normal (Bulunamayan): Kayıt aralığı içindeki eksik saniye (indeks 250 ile 251 arası +15 sn)",
+    "expected": "found=False, indeks=-1, neden=MISSING_INTERVAL_RECORD ve komşu kayıtlar döner",
+    "actual": "found=False, idx=-1, neden=MISSING_INTERVAL_RECORD, komşular=(#251, #252)",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-04",
+    "input_scenario": "Sınır durum: İlk kayıt (indeks 0) ve son kayıt (indeks 999) sorguları",
+    "expected": "Her iki algoritmada indeks=0 ve indeks=999 doğru bulunur",
+    "actual": "İlk kayıt idx=(0,0), Son kayıt idx=(999,999)",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-05",
+    "input_scenario": "Sınır durum: Boş SD kart veri kümesi (N=0) üzerinde arama",
+    "expected": "Çökme olmadan found=False, indeks=-1, neden=EMPTY_DATASET döner",
+    "actual": "found=False, idx=-1, neden=EMPTY_DATASET",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-06",
+    "input_scenario": "Sınır durum: Tek elemanlı veri kümesinde (N=1) isabetli ve isabetsiz sorgular",
+    "expected": "İsabette indeks=0; küçük/büyük sorguda BEFORE_FIRST / AFTER_LAST döner",
+    "actual": "İsabet idx=0; küçük=BEFORE_FIRST_RECORD; büyük=AFTER_LAST_RECORD",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-07",
+    "input_scenario": "Sınır durum: İlk kayıttan 1 saat öncesi ve son kayıttan 1 saat sonrası sorgusu",
+    "expected": "BEFORE_FIRST_RECORD ve AFTER_LAST_RECORD döner (sonrasında geri okuma=0)",
+    "actual": "Önce=BEFORE_FIRST_RECORD, Sonra=AFTER_LAST_RECORD (geri okuma=0)",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-08",
+    "input_scenario": "Sınır durum: Aynı zaman damgalı tekrarlı kayıtlarda (ts=1180, 3 tekrar) arama",
+    "expected": "Her iki algoritma da ilk eşleşen indeksi (indeks=3) döndürür",
+    "actual": "Jump idx=3, Binary idx=3 (ilk tekrar başarıyla bulundu)",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-09",
+    "input_scenario": "Sınır durum: Tam blok sınırı indekslerinde (m-1, m, 2m-1, 2m; m=25) arama",
+    "expected": "Blok geçişlerinde off-by-one hatası olmadan tam indeksler bulunur",
+    "actual": "Hedef=[24, 25, 49, 50, 74], Bulunan=[24, 25, 49, 50, 74]",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-10",
+    "input_scenario": "Hatalı girdi: Geçersiz blok boyutu (block_size=0 ve block_size=-16)",
+    "expected": "ValueError fırlatılarak geçersiz blok parametresi reddedilir",
+    "actual": "2/2 geçersiz blok boyutunda ValueError yakalandı",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-11",
+    "input_scenario": "Hatalı girdi: Bozuk tarih biçimi ('2026-99-99 25:61:00') ve negatif zaman damgası (-500)",
+    "expected": "Anlaşılır Türkçe hata mesajıyla ValueError fırlatılır",
+    "actual": "2/2 hatalı zaman damgasında ValueError yakalandı",
+    "status": "Geçti"
+  },
+  {
+    "test_no": "T-12",
+    "input_scenario": "Hatalı girdi: Kronolojik sırası bozulmuş CSV sensör dosyasının yüklenmesi",
+    "expected": "Sırasız veri tespit edilir ve ValueError ile güvenli biçimde reddedilir",
+    "actual": "verify_sorted_order=False, CSV yüklemede ValueError yakalandı=True",
+    "status": "Geçti"
+  }
+]

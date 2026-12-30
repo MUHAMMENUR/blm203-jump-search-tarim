@@ -1,0 +1,3 @@
+# Uygulama çekirdeği (src/ ve main.py) yalnızca Python 3.10+ standart kütüphanesini kullanır.
+# Deneysel grafik üretimi için:
+matplotlib>=3.7.0
